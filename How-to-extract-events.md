@@ -16,5 +16,8 @@ When an event can be tracked in the passage bill by the id, the json object will
 ## How it works
 
 ### Senado
-
+In progress
 ### Camara
+In [R/camara-lib.R](https://github.com/analytics-ufcg/agora-digital/blob/master/R/camara-lib.R), the function  `extract_events_in_camara()` is responsible for extracting events from the passage bill dataframe, using the `R/config/environment_camara.R` to identify the events.
+
+After identifying the events, returns the dataframe received earlier with a new column that contain all events that occurred in that bill passage.
