@@ -1,4 +1,4 @@
-Acesso, tradução e modelos usando dados do congresso nacional.
+Acesso, tradução e modelos usando dados do Congresso Nacional.
 
 ## Objetivo
 O LeggoR tem por objetivo principal prover o conjunto de funções e serviços que permitem capturar e processar dados de proposições e parlamentares do congresso nacional. Para isto existem dois módulos principais: o pacote agoradigital que exporta funções que acessam e processam dados do Congresso e o módulo scripts que executa e salva os dados capturados e processados.
