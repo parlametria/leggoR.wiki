@@ -1,4 +1,6 @@
-# How it works
+# How to extract events [desatualizado]
+
+## How it works
 
 ## Events
 All events are listed in [R/config/environment_senado.R](https://github.com/analytics-ufcg/agora-digital/blob/master/data/environment_camara.json) and `R/config/environment_camara.R`, in the following format:
