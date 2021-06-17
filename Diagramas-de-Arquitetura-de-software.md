@@ -10,7 +10,7 @@ Explicação sobre o modelo C4 retirado da página https://c4model.com/.
 
 Este é o diagrama de componentes simplificado para o leggoR.
 
-![diagrama de componentes](https://drive.google.com/uc?export=view&id=1b0kb7k0aUWT_3juhg8eYStkHXB7F08Ur)
+![diagrama de componentes](https://github.com/parlametria/leggoR/raw/master/wiki/images/diagrama_de_componentes_simplificado.png)
 
 Neles estão apresentados os 3 módulos principais do LeggoR: o pacote agoradigital, o módulo de scripts, o módulo de testes (para as funções exportadas pelo agoradigital).
 
@@ -18,7 +18,7 @@ Neles estão apresentados os 3 módulos principais do LeggoR: o pacote agoradigi
 
 Neste diagrama estão apresentados os subcomponentes que fazem parte do Módulo scripts.
 
-![diagrama de componentes (scripts)](https://drive.google.com/uc?export=view&id=1qkaBBmkZ-Uwbvy8MvgpUYEWWguprXEfa)
+![diagrama de componentes (scripts)](https://github.com/parlametria/leggoR/raw/master/wiki/images/diagrama_de_componentes_scripts.png)
 
 O módulo scripts é o conjunto de scripts em R que executam as funções do pacote agoradigital e salvam os resultados da execução em CSV. Módulo principal responsável por executar a captura e processamento dos dados para um conjunto de proposições.
 
@@ -26,6 +26,6 @@ O módulo scripts é o conjunto de scripts em R que executam as funções do pac
 
 Neste diagrama estão apresentados os subcomponentes que fazem parte do pacote agoradigital.
 
-![diagrama de componentes (pacote)](https://drive.google.com/uc?export=view&id=1fgnkMf6_i9NYp6y_Cft82nL5EIMbzSgw)
+![diagrama de componentes (pacote)](https://github.com/parlametria/leggoR/raw/master/wiki/images/diagrama_de_componentes_pacote.png)
 
 O pacote agoradigitalcontém as funções para recuperação e processamento de dados de proposições, tramitações, comissões, parlamentares, etc.
