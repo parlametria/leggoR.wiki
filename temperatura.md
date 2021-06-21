@@ -30,9 +30,15 @@ Para acessar o relatório completo sobre o cálculo da temperatura com exemplos 
 
 Mais análises sobre a temperatura podem ser encontradas [aqui](https://parlametria.github.io/leggo-frontend/temperatura/temperatura-por-tema-2019.html).
 
+## Diagramas
+
+O diagrama a seguir mostra a arquitetura para o cálculo da temperatura no leggoR:
+
+![diagrama de compoenentes da temperatura](https://github.com/parlametria/leggoR/raw/master/wiki/images/diagrama_de_componentes_temperatura.png)
+
 ### Fluxo dos dados
 
-A seguir apresentaremos o diagrama do fluxo da informação da temperatura pelo leggoR.
+A seguir apresentaremos o diagrama com mais detalhes do fluxo da informação da temperatura pelo leggoR.
 
 ![diagrama da temperatura](https://github.com/parlametria/leggoR/raw/master/wiki/images/arquitetura_temperatura.png)
 
