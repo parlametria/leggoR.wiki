@@ -11,6 +11,17 @@ Como já mencionado, a temperatura é calculada a partir dos eventos. Um evento 
 
 Hoje os eventos têm 3 níveis de prioridade criados manualmente (também chamados de pesos). Esses níveis determinam o quanto eles impactam na temperatura.
 
+#### Classificação dos eventos
+Os eventos são classificados ou rotulados usando um conjunto de regras (em expressão regular) aplicadas sobre o texto original do evento na tramitação. A partir dessas regras os eventos recebem um rótulo (ex: aprovacao_parecer, requerimento_urgencia_apresentado) e um título (ex: Aprovação de Parecer, Requerimento de Urgência Aprovado) que são identificados e criados pelo próprio Parlametria.
+A lista de regras para classificação dos eventos na Câmara encontra-se [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_camara.json#L27), para o Senado [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_senado.json#L66), e a lista dos títulos dos eventos [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_congresso.json#L81).
+
+#### Peso dos eventos
+Cada evento rotulado pelo conjunto de regras (expressão regular) tem um peso atribuído. O peso do evento indica o quanto ele impacta na temperatura. Atualmente existem 3 níveis/pesos possíveis (1, 2 ou 3, ou ainda seria_a, serie_b, serie_c em alusão as divisões do campeonato brasileiro de futebol). Os pesos de cada nível estão declarados [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_congresso.json#L71). A identificação de qual nível cada evento classificado pertence pode ser obtida nos links da seção acima.
+
+Os locais dos eventos também possuem pesos que afetam a temperatura. A depender do local onde o evento aconteceu a temperatura sobe mais. A definição desse peso é feita [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_congresso.json#L77). A lista de locais para a Câmara [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_camara.json#L266) e para o Senado [aqui](https://github.com/parlametria/leggoR/blob/master/R/config/environment_senado.json#L101).
+
+Todos os eventos considerados na temperatura (mesmo aqueles que não tenham sido classificados/rotulados pelo regex) possuem um peso base para impactar na temperatura. Atualmente este peso base é de 1 e está definido [aqui](https://github.com/parlametria/leggoR/blob/master/R/analyzer.R#L196). Na leitura/abstração da temperatura cada unidade pode ser lida/interpretada como 1 grau Celsius.
+
 ### Cálculo
 A temperatura de uma proposição é um conceito criado com o objetivo de medir quão movimentada está a tramitação de um Projeto de Lei num determinado período, indicando quanto esforço tem sido empregado por atores do processo legislativo em avançar/barrar o projeto.
 
@@ -46,4 +57,12 @@ O fluxo do cálculo da temperatura envolve 3 etapas principais:
 1. Fetcher dos dados de tramitações (*rcongresso::fetch_tramitacao, agoradigital::fetch_tramitacao*): funções responsáveis por acessar as APIs da Câmara e do Senado para recuperar cada evento de tramitação das proposições.
 2. Processador dos dados de tramitações (*agoradigital::process_tramitacao*): função responsável por classificar os eventos da tramitação, atribuir níveis de prioridade (peso dos eventos) e extrair os locais dos eventos.
 3. Cálculo da temperatura (*agoradigital::get_historico_temperatura_recente_id_leggo*): função responsável por, a partir dos eventos, calcular a temperatura com a granularidade (período de tempo) e demais parâmetros definidos. Aplicando a fórmula citada acima.
+
+## Funções
+
+As duas principais funções para o cálculo da temperatura são:
+
+1. [get_historico_temperatura_recente_id_leggo](https://github.com/parlametria/leggoR/blob/master/R/analyzer.R#L265): Calcula o histórico de temperatura por proposição (considerando as duas etapas de tramitação (câmara e senado)).
+
+2. [get_historico_temperatura_recente](https://github.com/parlametria/leggoR/blob/master/R/analyzer.R#L140): Retorna o histórico da temperatura para uma proposição específica no Congresso a partir dos eventos de tramitação.
 
