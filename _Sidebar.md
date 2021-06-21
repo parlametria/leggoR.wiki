@@ -1,6 +1,6 @@
 # Menu
 * [O que é o LeggoR?][home]
-* [Execução do pipeline dos dados][diagramas_arquitetura_de_software]
+* [Diagramas de arquitetura de software][diagramas_arquitetura_de_software]
 * [Como Extrair eventos? (desatualizado)][extract_eventos]
 
 [home]: https://github.com/parlametria/leggoR/wiki/Home
